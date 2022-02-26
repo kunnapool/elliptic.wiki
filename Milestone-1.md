@@ -1,6 +1,6 @@
 # Milestone 1 Report
 ### Kunal Kapoor - github.com/kunnapool
-### Ivan Denyssevych - github.com/doorstepalligator
+### Ivan Denyssevych - github.com/doorstepalligator``
 ### Shay Van Pelt - github.com/ShayVanPelt
 ### https://github.com/kunnapool/elliptic
 
