@@ -1,22 +1,22 @@
 # Milestone 1 Report
-## Kunal Kapoor - github.com/kunnapool
-## Ivan Denyssevych - github.com/doorstepalligator
-## Shay Van Pelt - github.com/ShayVanPelt
-## https://github.com/kunnapool/elliptic
+### Kunal Kapoor - github.com/kunnapool
+### Ivan Denyssevych - github.com/doorstepalligator
+### Shay Van Pelt - github.com/ShayVanPelt
+### https://github.com/kunnapool/elliptic
 
-Introduction
+### Introduction
 
 The open source code used in our project is a fast elliptic curve cryptography program written in plain Javascript. Elliptic curve cryptography is an interesting way to do public-key cryptography using the algebraic structure of an elliptic curve. This program is able to calculate this fast and reliably using javascript. We found this project while searching for interesting repositories without CI already setup on Google. This repository was selected because cryptography is something all we are passionate about and we could set it up and have it running quickly. 
 
 
-Migration to CI
+### Migration to CI
 
 The migration of this project to CI was a straightforward process. Few changes had to be made to the code itself as it already contained a build script as well as a test suite. We added Prettier, a node module that checks and standardizes code formatting and made some changes to the project’s package.json file to support Prettier. In addition, we modified the Eslint configuration file to update the linting rules to better suit our needs. One of the challenges we encountered was analyzing the repository and figuring out the structure of the program, which took some time to understand. To add to this, our selected project used Grunt - a Javascript task runner [1] for compilation as well as some third party Grunt packages. Figuring out how to use this software was another challenge that we overcame by watching videos and reading the documentation. Afterwards, we set up Github Actions to execute workflows which are covered in more detail in the following section of this report. Branch protection was also set up so that at least one member would have to review and approve merges. To help us better organize continuous integration of this project, we set up Issue Tracking, a Kanban board and Bug Triage. 	
 
 
 
 
-CI Workflows
+### CI Workflows
 
 Each of the workflows described below is setup to run as a matrix build that runs simultaneously on 3 different Github runners, each running on a separate operating system; these runners are available and provided by Github and are built on the following operating systems: Ubuntu, MacOs, and Windows. This ensures that the code is platform-independent and builds on all major operating systems.
 Build app with Grunt
@@ -51,6 +51,7 @@ Compile with Grunt: Finally, this step runs Grunt to build the project - the exa
 
 
 Run Tests and Lint Check
+
 This workflow executes the test suite along with static code checking upon push to the master branch. The idea behind this workflow is that every piece of code that is merged into the master branch should work and be backwards compatible. Running the tests ensures that the code is working as it should and the Lint job ensures that the code follows standardized formatting styles. The .yml file for this is displayed in Figure 1.1.
 
 Both these tests use matrix strategy to run on different operating systems, as in the workflow described above. In addition, both the tests begin by checking out the code and installing the required node modules. This workflow is divided into two jobs:
@@ -173,7 +174,7 @@ jobs:
 
 Figure 1.1
 
-CI Change Scenario
+### CI Change Scenario
 Shown below is an example of the workflows that were triggered after merging a PR. The first workflow builds the app on the three operating systems and makes sure the build passes on all of them. The second workflow runs the tests and code formatting checks on the three operating systems. The formatting checks wait for the tests to finish running before starting. 
 
 
