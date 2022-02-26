@@ -63,26 +63,6 @@ Both these tests use matrix strategy to run on different operating systems, as i
 * Lint and Prettier checking: This job runs some Lint and Prettier checks. This job needs the previous job to succeed in order to run - the reason being that if the code is failing tests, it needs to be fixed and the formatting style is insignificant. In addition to using matrix strategy for operating systems, this job also uses matrix strategy to run different checks (Lint and Prettier checks). Since this job only checks code formatting styles, it is allowed to fail and continue on error - this means that failing this job won’t cause the workflow to fail. The developers can still look at the style errors and fix them if necessary.
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 name: Build app with Grunt
 
 on:
@@ -91,12 +71,12 @@ on:
   pull_request:
     branches: [master]
 
-jobs:
+jobs\:
   build:
     runs-on: ${{ matrix.runEnv }}
     strategy:
       matrix:
-        runEnv: [ubuntu-latest, windows-latest, macOS-latest]
+        runEnv\: [ubuntu-latest, windows-latest, macOS-latest]
 
     steps:
       - uses: actions/checkout@v2
@@ -111,6 +91,10 @@ jobs:
 
       - name: Compile/Transpile JS
         run: ./node_modules/grunt/bin/grunt dist
+
+
+
+
 
 
 
