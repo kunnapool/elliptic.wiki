@@ -182,6 +182,11 @@ Shown below is an example of the workflows that were triggered after merging a P
 
 
 
+
 REFERENCES  
 [1] Grunt: The JS Taskrunner Website
 https://gruntjs.com/
+
+
+[Milestone 1 Report.pdf](https://github.com/kunnapool/elliptic/files/8145938/Milestone.1.Report.pdf)
+
