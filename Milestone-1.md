@@ -62,7 +62,7 @@ Both these tests use matrix strategy to run on different operating systems, as i
 
 * Lint and Prettier checking: This job runs some Lint and Prettier checks. This job needs the previous job to succeed in order to run - the reason being that if the code is failing tests, it needs to be fixed and the formatting style is insignificant. In addition to using matrix strategy for operating systems, this job also uses matrix strategy to run different checks (Lint and Prettier checks). Since this job only checks code formatting styles, it is allowed to fail and continue on error - this means that failing this job won’t cause the workflow to fail. The developers can still look at the style errors and fix them if necessary.
 
-
+```
 name: Build app with Grunt
 
 on:
@@ -71,12 +71,12 @@ on:
   pull_request:
     branches: [master]
 
-jobs\:
+jobs:
   build:
     runs-on: ${{ matrix.runEnv }}
     strategy:
       matrix:
-        runEnv\: [ubuntu-latest, windows-latest, macOS-latest]
+        runEnv: [ubuntu-latest, windows-latest, macOS-latest]
 
     steps:
       - uses: actions/checkout@v2
@@ -91,7 +91,7 @@ jobs\:
 
       - name: Compile/Transpile JS
         run: ./node_modules/grunt/bin/grunt dist
-
+```
 
 
 
@@ -105,7 +105,7 @@ Figure 1.0
 
 
 
-
+```
 
 name: Run Tests and Lint checks
 
@@ -158,6 +158,8 @@ jobs:
         continue-on-error: true # these checks only check formatting styles, so allowed to fail
         run: ${{ matrix.checks }}
 
+```
+
 Figure 1.1
 
 ### CI Change Scenario
@@ -167,36 +169,19 @@ Shown below is an example of the workflows that were triggered after merging a P
 
 
 
+![Screenshot 2022-02-25 210327](https://user-images.githubusercontent.com/86858743/155829912-e8485c46-aac9-47be-b42a-ef219bcbae32.png)
 
 
 
 
 
 
-
-Team Work Log
-
-Name:         Task:      Time:
-Shay Van Pelt
-Writing report 
-Approving and monitoring workflow 
-2 hours
-Continually
-Ivan Denyssevych
-Writing report 
-Setting up Kanban board and Bug triage 
-Approving and monitoring workflows
-2 hours
-1 hour
-Continually
-Kunal Kapoor
-Setting up actions and workflows
-Writing report 
-5 hours
-1 hour
+![Screenshot 2022-02-25 210422](https://user-images.githubusercontent.com/86858743/155829939-1a6c1816-8d07-428a-9c19-9c50637fe701.png)
 
 
 
-REFERENCES
+
+
+REFERENCES  
 [1] Grunt: The JS Taskrunner Website
 https://gruntjs.com/
