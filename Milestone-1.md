@@ -19,19 +19,18 @@ The migration of this project to CI was a straightforward process. Few changes h
 ### CI Workflows
 
 Each of the workflows described below is setup to run as a matrix build that runs simultaneously on 3 different Github runners, each running on a separate operating system; these runners are available and provided by Github and are built on the following operating systems: Ubuntu, MacOs, and Windows. This ensures that the code is platform-independent and builds on all major operating systems.
-Build app with Grunt
+
+**Build app with Grunt**
 
 This workflow builds the app upon pushing to the repository as well as upon pull request. The motivation behind this workflow is that all commits should be able to compile and execute - i.e, at no point should a commit (push) break the project, even if it’s in a separate branch in a PR. The .yml file for this is displayed in Figure 1.0. The workflow, which is triggered on every push to the branch and upon merging the branch into the master branch, is divided into the following steps:
-Checkout code in dev branch: This step checks out the code from the local branch onto the Github runner.
 
-Setup node: This step sets up and installs Node.js v16.0.0.
+* Checkout code in dev branch: This step checks out the code from the local branch onto the Github runner.
 
-Install packages: This step runs npm install to download and install all the node packages that the project needs.
+* Setup node: This step sets up and installs Node.js v16.0.0.
 
-Compile with Grunt: Finally, this step runs Grunt to build the project - the exact command that is run is defined in the project’s Gruntfile.
+* Install packages: This step runs npm install to download and install all the node packages that the project needs.
 
-
-
+* Compile with Grunt: Finally, this step runs Grunt to build the project - the exact command that is run is defined in the project’s Gruntfile.
 
 
 
@@ -50,15 +49,18 @@ Compile with Grunt: Finally, this step runs Grunt to build the project - the exa
 
 
 
-Run Tests and Lint Check
+
+
+
+**Run Tests and Lint Check**
 
 This workflow executes the test suite along with static code checking upon push to the master branch. The idea behind this workflow is that every piece of code that is merged into the master branch should work and be backwards compatible. Running the tests ensures that the code is working as it should and the Lint job ensures that the code follows standardized formatting styles. The .yml file for this is displayed in Figure 1.1.
 
 Both these tests use matrix strategy to run on different operating systems, as in the workflow described above. In addition, both the tests begin by checking out the code and installing the required node modules. This workflow is divided into two jobs:
 
-Running tests: This part of the workflow builds the codebase and runs tests on it; this job ensures the code being merged isn’t broken and also measures code coverage.
+* Running tests: This part of the workflow builds the codebase and runs tests on it; this job ensures the code being merged isn’t broken and also measures code coverage.
 
-Lint and Prettier checking: This job runs some Lint and Prettier checks. This job needs the previous job to succeed in order to run - the reason being that if the code is failing tests, it needs to be fixed and the formatting style is insignificant. In addition to using matrix strategy for operating systems, this job also uses matrix strategy to run different checks (Lint and Prettier checks). Since this job only checks code formatting styles, it is allowed to fail and continue on error - this means that failing this job won’t cause the workflow to fail. The developers can still look at the style errors and fix them if necessary.
+* Lint and Prettier checking: This job runs some Lint and Prettier checks. This job needs the previous job to succeed in order to run - the reason being that if the code is failing tests, it needs to be fixed and the formatting style is insignificant. In addition to using matrix strategy for operating systems, this job also uses matrix strategy to run different checks (Lint and Prettier checks). Since this job only checks code formatting styles, it is allowed to fail and continue on error - this means that failing this job won’t cause the workflow to fail. The developers can still look at the style errors and fix them if necessary.
 
 
 
@@ -190,9 +192,7 @@ Shown below is an example of the workflows that were triggered after merging a P
 
 Team Work Log
 
-Name:
-Task:
-Time:
+Name:         Task:      Time:
 Shay Van Pelt
 Writing report 
 Approving and monitoring workflow 
