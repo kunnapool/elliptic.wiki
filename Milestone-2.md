@@ -92,11 +92,24 @@ Figure 2.2
 
 
 ### Refactoring 3
+
+This smell had a simple fix, yet had the potential to manifest into a huge bug. To fix this smell, the ternary operator was replaced with if-else statements, where the assignment was not part of the conditional check.
+
+Fig. 2.3
   
 ### Refactoring 4
+
+This refactoring was easy, yet important. The issue here was that the variable had been defined in the scope of the for loop, but was referenced and used outside the for loop as well. Many languages don’t support this operation since this is a very bad practice and can be very confusing (Fig 2.4)
+
+
+
+Fig. 2.4
      
 ### Refactoring 5
 
+To fix this smell, the code was analyzed in VSCode to figure out common factors/repeated operations in the code that could be combined. This refactoring was trickier than the other ones since the task here was to reduce cognitive complexity, which needed some basic understanding of the code. After some investigating, some common, repeated steps were identified. These code blocks were doing the same steps with different sets of variables, so to reduce the cognitive complexity, this functionality was broken out into its own function. The checkLength function replaces two if checks with one (as shown in Fig. 2.3), thereby reducing the cognitive complexity by 2, bringing the value down to 14 (below the limit).
+
+Fig. 2.5
 
 ## Team Work Log
 
