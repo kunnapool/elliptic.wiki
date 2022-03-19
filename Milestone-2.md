@@ -6,13 +6,14 @@
 
 ### Introduction
 
-The open source code used in our project is a fast elliptic curve cryptography program written in plain Javascript. Elliptic curve cryptography is an interesting way to do public-key cryptography using the algebraic structure of an elliptic curve. This program is able to calculate this fast and reliably using javascript. We found this project while searching for interesting repositories without CI already setup on Google. This repository was selected because cryptography is something all we are passionate about and we could set it up and have it running quickly. In milestone 1 CI  was added without any trouble, for this milestone it was chosen because it is a great repository for refactoring. 
+The open source code used in our project is a fast elliptic curve cryptography program written in plain JavaScript. Elliptic curve cryptography is an interesting way to do public-key cryptography using the algebraic structure of an elliptic curve. This program is able to calculate this fast and reliably using JavaScript. We found this project while searching for interesting repositories without CI already setup on Google. This repository was selected because cryptography is something all we are passionate about and we could set it up and have it running quickly. In milestone 1 CI  was added without any trouble, for this milestone it was chosen because it is a great repository for refactoring. 
 
-
-###Code Smells
-
+### Code Smells  
+  
 For identifying the code smells below, we used a software system called Sonarqube [1] which runs static code analysis reviews. This software highlights troublesome code and identifies smells.
-1. Variable is Defined Twice in Different Scopes
+  
+### 1. Variable is Defined Twice in Different Scopes
+  
 This code smell was identified by analyzing the codebase using Sonarqube and is shown in Figure 1.0. This is an example of smelly code as a variable named the same name in different scopes may be misleading for a developer working on the code, making it less maintainable. This smell is tracked in Issue #32 and is covered by our test suite.
 
 
