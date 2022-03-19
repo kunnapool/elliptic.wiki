@@ -86,29 +86,7 @@ Figure 2.2 shows the updated code after refactoring. The merit for this refracto
 
 ![Screenshot 2022-03-18 183935](https://user-images.githubusercontent.com/86858743/159101840-7b4392ad-9796-45e6-bacf-a12d70b562d1.png)
 
-2.2
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Figure 2.2
 
 
 
@@ -118,12 +96,6 @@ Figure 2.2 shows the updated code after refactoring. The merit for this refracto
 ### Refactoring 4
      
 ### Refactoring 5
-
-
-
-
-
-
 
 
 ## Team Work Log
