@@ -55,7 +55,7 @@ Figure 1.4
 
 ## Testing Code
   
-This code base contains a test suite that runs each subsection of the codebase that contains smelly code. In the previous milestone, we have set up GitHub actions that run this test suite upon every merge to make sure any changes have not broken the code. The Coverage of this test suite covers all of the refactors that we made
+This code base contains a test suite that runs each subsection of the codebase that contains smelly code. In the previous milestone, we have set up GitHub actions that run this test suite upon every merge to make sure any changes have not broken the code. The changes that were made as part of the assignment didn’t cover any new “functional” changes. All changes were targeted towards refactoring code smells, and improving code quality .The Coverage of this test suite covers all of the refactors that we made
 
 
 
@@ -116,6 +116,8 @@ To fix this smell, the code was analyzed in VSCode to figure out common factors/
 Fig. 2.5
 
 ## Team Work Log
+
+![Screen Shot 2022-03-18 at 9 19 28 PM](https://user-images.githubusercontent.com/35558487/159106458-9e071470-6c46-4d84-8a1c-8a58921c5ed9.png)
 
 
 ## REFERENCES
